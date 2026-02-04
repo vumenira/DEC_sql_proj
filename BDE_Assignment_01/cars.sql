@@ -40,12 +40,19 @@ SELECT COUNT(*) FROM cars;
 SELECT * FROM cars LIMIT 5;
 
 
--- comparing number of cars per year
+
+
+
+-- comparing number of cars with certain features
+WITH ftrs AS (
+    SELECT
+        UNNEST(features) AS feature
+    FROM cars)
 SELECT
-    year_of_production,
-    COUNT(*) AS number_of_cars
-FROM cars
-GROUP BY year_of_production;
+    feature,
+    COUNT(*) AS n_of_cars_per_feature
+FROM ftrs
+GROUP BY feature;
 
 -- selecting top 3 cars by mileage per year
 WITH ranks AS (

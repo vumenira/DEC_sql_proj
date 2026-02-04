@@ -1,7 +1,10 @@
 import matplotlib.pyplot as plt
 import pandas as pd
 
-cars = pd.read_csv("/content/comparing_number_of_cars_per_year.csv")
+cars = pd.read_csv("/content/features.csv").sort_values("n_of_cars_per_feature", ascending = False)
 
-plt.plot(cars["year_of_production"],cars["number_of_cars"])
+
+plt.bar(cars["feature"],cars["n_of_cars_per_feature"])
+plt.xticks(rotation=90, ha='center')
+plt.tight_layout
 plt.show
