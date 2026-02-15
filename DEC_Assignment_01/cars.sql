@@ -26,6 +26,7 @@ SELECT
 FROM cars_raw;
 
 SELECT COUNT(*) FROM cars;
+
 -- lil filtering
 DELETE FROM cars
 WHERE brand_name IS NULL
